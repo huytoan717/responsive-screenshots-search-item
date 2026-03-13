@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Item Popup — Responsive Screenshots</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #0f1117; color: #e0e0e0; padding: 24px; }
+    h1 { text-align: center; font-size: 28px; margin-bottom: 32px; color: #fff; }
+    h2 { font-size: 20px; margin: 32px 0 16px; padding: 12px 16px; background: #1a1d27; border-left: 4px solid #2979ff; border-radius: 6px; color: #90caf9; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: #1a1d27; border-radius: 8px; overflow: hidden; border: 1px solid #2a2d37; transition: transform 0.2s, box-shadow 0.2s; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    .card img { width: 100%; height: auto; display: block; cursor: pointer; }
+    .card .label { padding: 10px 14px; font-size: 13px; color: #90a4ae; display: flex; justify-content: space-between; align-items: center; }
+    .card .label .device { color: #e0e0e0; font-weight: 600; }
+    .card .label .size { color: #66bb6a; font-family: monospace; font-size: 12px; }
+
+    /* Lightbox */
+    .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); z-index: 1000; justify-content: center; align-items: center; cursor: zoom-out; }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 95%; max-height: 95%; object-fit: contain; border-radius: 4px; }
+    .lightbox-info { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 14px; background: rgba(0,0,0,0.7); padding: 8px 20px; border-radius: 20px; }
+
+    @media (max-width: 600px) {
+      .gallery { grid-template-columns: 1fr; }
+      body { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>🖥️ Search Item Popup — Responsive Screenshots</h1>
+
+<h2>🖥️ Search View (with selected chips)</h2>
+<div class="gallery">
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./chips_1920x1080_1773375408182.png" loading="lazy" alt="Desktop 1920×1080">
+    <div class="label"><span class="device">Desktop</span><span class="size">1920 × 1080</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./chips_1024x768_1773375408941.png" loading="lazy" alt="Desktop 1024×768">
+    <div class="label"><span class="device">Desktop</span><span class="size">1024 × 768</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./chips_768x1024_1773375409788.png" loading="lazy" alt="Tablet 768×1024">
+    <div class="label"><span class="device">Tablet (Portrait)</span><span class="size">768 × 1024</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./chips_390x844_1773375410650.png" loading="lazy" alt="Mobile 390×844">
+    <div class="label"><span class="device">Mobile (iPhone 12)</span><span class="size">390 × 844</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./chips_667x375_final_1773375411531.png" loading="lazy" alt="Landscape 667×375">
+    <div class="label"><span class="device">iPhone 8 Landscape</span><span class="size">667 × 375</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./chips_1024x430_final_1773375412102.png" loading="lazy" alt="Height 430">
+    <div class="label"><span class="device">Height 430</span><span class="size">1024 × 430</span></div>
+  </div>
+</div>
+
+<h2>🔧 Modifier View (item #8 — Chop Suey)</h2>
+<div class="gallery">
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./modifier_1920x1080_1773375310554.png" loading="lazy" alt="Desktop 1920×1080">
+    <div class="label"><span class="device">Desktop</span><span class="size">1920 × 1080</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./modifier_1024x768_1773375311293.png" loading="lazy" alt="Desktop 1024×768">
+    <div class="label"><span class="device">Desktop</span><span class="size">1024 × 768</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./modifier_768x1024_1773375311854.png" loading="lazy" alt="Tablet 768×1024">
+    <div class="label"><span class="device">Tablet (Portrait)</span><span class="size">768 × 1024</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./modifier_600x900_1773375326863.png" loading="lazy" alt="Small Tablet 600×900">
+    <div class="label"><span class="device">Small Tablet</span><span class="size">600 × 900</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./modifier_390x844_1773375327791.png" loading="lazy" alt="Mobile 390×844">
+    <div class="label"><span class="device">Mobile (iPhone 12)</span><span class="size">390 × 844</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./modifier_667x375_1773375329091.png" loading="lazy" alt="Landscape 667×375">
+    <div class="label"><span class="device">iPhone 8 Landscape</span><span class="size">667 × 375</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./modifier_896x414_1773375334190.png" loading="lazy" alt="Landscape 896×414">
+    <div class="label"><span class="device">iPhone XR Landscape</span><span class="size">896 × 414</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./modifier_1024x430_1773375335012.png" loading="lazy" alt="Height 430">
+    <div class="label"><span class="device">Height 430</span><span class="size">1024 × 430</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./modifier_1024x475_1773375335580.png" loading="lazy" alt="Height 475">
+    <div class="label"><span class="device">Height 475</span><span class="size">1024 × 475</span></div>
+  </div>
+</div>
+
+<h2>⌨️ Virtual Keyboard Mode</h2>
+<div class="gallery">
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./keyboard_1920x1080_1773376252509.png" loading="lazy" alt="Desktop 1920×1080 Empty">
+    <div class="label"><span class="device">Desktop (Empty)</span><span class="size">1920 × 1080</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./keyboard_chips_1920x1080_1773376297530.png" loading="lazy" alt="Desktop 1920×1080 Chips">
+    <div class="label"><span class="device">Desktop (Chips)</span><span class="size">1920 × 1080</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./keyboard_1024x768_1773376340853.png" loading="lazy" alt="Desktop 1024×768">
+    <div class="label"><span class="device">Desktop</span><span class="size">1024 × 768</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./keyboard_768x1024_1773376375920.png" loading="lazy" alt="Tablet 768×1024">
+    <div class="label"><span class="device">Tablet (Portrait)</span><span class="size">768 × 1024</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./keyboard_600x900_1773376382522.png" loading="lazy" alt="Small Tablet 600×900">
+    <div class="label"><span class="device">Small Tablet</span><span class="size">600 × 900</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./keyboard_390x844_1773376389635.png" loading="lazy" alt="Mobile 390×844">
+    <div class="label"><span class="device">Mobile (iPhone 12)</span><span class="size">390 × 844</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./keyboard_1024x430_1773376407387.png" loading="lazy" alt="Height 430">
+    <div class="label"><span class="device">Height 430</span><span class="size">1024 × 430</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./keyboard_1024x475_1773376413502.png" loading="lazy" alt="Height 475">
+    <div class="label"><span class="device">Height 475</span><span class="size">1024 × 475</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./keyboard_1024x600_1773376419676.png" loading="lazy" alt="Netbook 1024×600">
+    <div class="label"><span class="device">Netbook</span><span class="size">1024 × 600</span></div>
+  </div>
+</div>
+
+<h2>📱 Mobile Landscape + Keyboard (with chips)</h2>
+<div class="gallery">
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./landscape_932x430_1773376939389.png" loading="lazy" alt="iPhone 15 Pro Max 932×430">
+    <div class="label"><span class="device">iPhone 15 Pro Max</span><span class="size">932 × 430</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./landscape_926x428_1773376915117.png" loading="lazy" alt="iPhone 14 Pro Max 926×428">
+    <div class="label"><span class="device">iPhone 14 Pro Max</span><span class="size">926 × 428</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./landscape_915x412_1773376944063.png" loading="lazy" alt="Galaxy S21 Ultra 915×412">
+    <div class="label"><span class="device">Galaxy S21 Ultra</span><span class="size">915 × 412</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./landscape_896x414_1773376937031.png" loading="lazy" alt="iPhone 11/XR 896×414">
+    <div class="label"><span class="device">iPhone 11/XR</span><span class="size">896 × 414</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./landscape_852x393_1773376941735.png" loading="lazy" alt="Pixel 7 852×393">
+    <div class="label"><span class="device">Pixel 7</span><span class="size">852 × 393</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./landscape_844x390_1773376917459.png" loading="lazy" alt="iPhone 12/13 Pro 844×390">
+    <div class="label"><span class="device">iPhone 12/13 Pro</span><span class="size">844 × 390</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./landscape_812x375_1773376919801.png" loading="lazy" alt="iPhone X/XS 812×375">
+    <div class="label"><span class="device">iPhone X/XS</span><span class="size">812 × 375</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./landscape_736x414_1773376926191.png" loading="lazy" alt="iPhone 8 Plus 736×414">
+    <div class="label"><span class="device">iPhone 8 Plus</span><span class="size">736 × 414</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./landscape_667x375_1773376928483.png" loading="lazy" alt="iPhone 8/SE2 667×375">
+    <div class="label"><span class="device">iPhone 8/SE2</span><span class="size">667 × 375</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./landscape_568x320_1773376930790.png" loading="lazy" alt="iPhone SE 1st 568×320">
+    <div class="label"><span class="device">iPhone SE (1st gen)</span><span class="size">568 × 320</span></div>
+  </div>
+</div>
+
+<h2>📱 Empty Search View (no keyboard)</h2>
+<div class="gallery">
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./popup_1920x1080_1773374763548.png" loading="lazy" alt="Desktop 1920×1080">
+    <div class="label"><span class="device">Desktop</span><span class="size">1920 × 1080</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./popup_1366x768_1773374772455.png" loading="lazy" alt="Laptop 1366×768">
+    <div class="label"><span class="device">Laptop</span><span class="size">1366 × 768</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./popup_1024x768_1773374779750.png" loading="lazy" alt="Desktop 1024×768">
+    <div class="label"><span class="device">Desktop</span><span class="size">1024 × 768</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./popup_768x1024_1773374786743.png" loading="lazy" alt="Tablet 768×1024">
+    <div class="label"><span class="device">Tablet (Portrait)</span><span class="size">768 × 1024</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./popup_600x900_1773374794053.png" loading="lazy" alt="Small Tablet 600×900">
+    <div class="label"><span class="device">Small Tablet</span><span class="size">600 × 900</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./popup_390x844_mobile_1773374801741.png" loading="lazy" alt="Mobile 390×844">
+    <div class="label"><span class="device">Mobile (iPhone 12)</span><span class="size">390 × 844</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./popup_320x568_mobile_small_1773374808574.png" loading="lazy" alt="Small Mobile 320×568">
+    <div class="label"><span class="device">iPhone SE (1st)</span><span class="size">320 × 568</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./popup_1024x600_1773374871504.png" loading="lazy" alt="Netbook 1024×600">
+    <div class="label"><span class="device">Netbook</span><span class="size">1024 × 600</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./popup_812x375_1773374878449.png" loading="lazy" alt="iPhone X Landscape">
+    <div class="label"><span class="device">iPhone X Landscape</span><span class="size">812 × 375</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./popup_667x375_1773374880800.png" loading="lazy" alt="iPhone 8 Landscape">
+    <div class="label"><span class="device">iPhone 8 Landscape</span><span class="size">667 × 375</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./popup_896x414_1773374886953.png" loading="lazy" alt="iPhone XR Landscape">
+    <div class="label"><span class="device">iPhone XR Landscape</span><span class="size">896 × 414</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./popup_1024x430_1773374889309.png" loading="lazy" alt="Height 430">
+    <div class="label"><span class="device">Height 430</span><span class="size">1024 × 430</span></div>
+  </div>
+  <div class="card" onclick="openLightbox(this)">
+    <img src="./popup_1024x475_1773374891682.png" loading="lazy" alt="Height 475">
+    <div class="label"><span class="device">Height 475</span><span class="size">1024 × 475</span></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="">
+  <div class="lightbox-info" id="lightbox-info"></div>
+</div>
+
+<script>
+  function openLightbox(card) {
+    const img = card.querySelector('img');
+    const label = card.querySelector('.device').textContent + ' — ' + card.querySelector('.size').textContent;
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox-info').textContent = label;
+    document.getElementById('lightbox').classList.add('active');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+
+</body>
+</html>
